@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manoella Melim · Arquitetura de Interiores</title>
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/colors.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/typography.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/spacing.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+  /* ===================== HERO ===================== */
+  .hero { position: relative; height: 100svh; min-height: 600px; width: 100%; overflow: hidden; }
+  .hero img.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .hero .hero-scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(43,45,47,.42) 0%, rgba(43,45,47,0) 20%),
+      linear-gradient(0deg, rgba(36,38,40,.80) 0%, rgba(36,38,40,.44) 30%, rgba(36,38,40,0) 60%);
+  }
+  .hero .hero-inner {
+    position: relative; height: 100%;
+    max-width: var(--container-max); margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 64px) clamp(48px, 8vh, 110px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .hero .hero-text { max-width: 760px; }
+  .hero .signature {
+    color: var(--text-on-dark);
+    font-family: var(--font-display); font-weight: var(--fw-display-light);
+    font-size: clamp(1.7rem, 1rem + 2vw, 2.9rem); line-height: 1.12;
+    letter-spacing: 0.045em; text-transform: uppercase;
+    max-width: none; margin: 0; text-shadow: 0 1px 34px rgba(36,38,40,.45);
+  }
+  .hero .hero-kicker { color: var(--text-on-dark); opacity: .85; margin: var(--space-lg) 0 0; }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-on-dark); opacity: .7;
+  }
+  .scroll-cue .line { width: 1px; height: 40px; background: currentColor; animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
+  @keyframes cue { 0%,100%{ transform: scaleY(.4); opacity:.4 } 50%{ transform: scaleY(1); opacity:.9 } }
+
+  /* ===================== INTRO ===================== */
+  .intro-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: clamp(32px, 6vw, 110px); align-items: center; }
+  .intro-text { max-width: 30rem; }
+  .intro-text .eyebrow { display: block; margin-bottom: var(--space-xl); }
+  .intro .lead { margin: 0; font-family: var(--font-display); font-weight: var(--fw-display); font-size: clamp(1.5rem, 1rem + 1.9vw, 2.35rem); line-height: 1.26; letter-spacing: .01em; text-transform: none; color: var(--text-primary); }
+  .intro .sub { max-width: 36ch; margin-top: var(--space-lg); color: var(--text-secondary); font-size: var(--fs-lead); font-weight: var(--fw-body-light); }
+  .intro-media { margin: 0; }
+  .intro-media .img-wrap { overflow: hidden; }
+  .intro-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
+  .intro-media figcaption { margin-top: var(--space-md); }
+  @media (max-width: 760px) {
+    .intro-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .intro-text { max-width: none; }
+    .intro-media img { aspect-ratio: 4 / 3; }
+  }
+
+  /* ===================== PROJECTS ===================== */
+  .projects-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 88px); }
+  .proj-list { display: flex; flex-direction: column; gap: clamp(72px, 11vw, 170px); }
+  .proj-row { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: clamp(28px, 5vw, 92px); align-items: center; }
+  .proj-row.reverse .proj-media { order: 2; }
+  .proj-media { overflow: hidden; }
+  .proj-media a { display: block; line-height: 0; }
+  .proj-media img { width: 100%; height: auto; transition: transform var(--dur-slow) var(--ease-out); }
+  .proj-media a:hover img { transform: scale(1.03); }
+  .proj-body { max-width: 30rem; }
+  .proj-row.reverse .proj-body { margin-left: auto; }
+  .proj-index { font-family: var(--font-body); font-weight: var(--fw-body-medium); font-size: var(--fs-caption); letter-spacing: var(--ls-label-sm); color: var(--text-caption); text-transform: uppercase; display: block; margin-bottom: var(--space-lg); }
+  .proj-body h3 { margin: 0 0 var(--space-md); }
+  .proj-meta { margin: 0 0 var(--space-lg); letter-spacing: var(--ls-label); }
+  .proj-body p { margin: 0 0 var(--space-xl); color: var(--text-secondary); font-size: var(--fs-body); max-width: 34ch; }
+
+  @media (max-width: 760px) {
+    .proj-row { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .proj-row.reverse .proj-media { order: 0; }
+    .proj-body { max-width: none; }
+  }
+
+  /* ===================== PHILOSOPHY BAND ===================== */
+  .philosophy { background: var(--surface-inverse); color: var(--text-on-dark); }
+  .philosophy .container { max-width: 1100px; }
+  .philosophy .ph-eyebrow { color: var(--text-on-dark); opacity: .7; margin-bottom: var(--space-2xl); }
+  .philosophy blockquote {
+    margin: 0; font-family: var(--font-display); font-weight: var(--fw-display-light);
+    font-size: clamp(2rem, 1.1rem + 4vw, 4rem); line-height: 1.12; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--text-on-dark); max-width: 20ch;
+  }
+  .philosophy blockquote em { font-style: italic; color: var(--mm-soft-violet); text-transform: none; }
+  .philosophy .ph-foot { margin-top: clamp(40px, 6vw, 80px); display: flex; align-items: center; gap: var(--space-lg); }
+  .philosophy .ph-foot .link-underline { color: var(--text-on-dark); }
+  .philosophy .ph-foot .link-underline::after { background: var(--mm-goat-soft); }
+
+  /* ===================== FINAL CTA ===================== */
+  .cta { text-align: center; }
+  .cta .eyebrow { display: block; margin-bottom: var(--space-lg); }
+  .cta h2 { margin: 0 auto var(--space-xl); max-width: 16ch; }
+  .cta p { max-width: 46ch; margin: 0 auto var(--space-2xl); color: var(--text-secondary); font-size: var(--fs-lead); font-weight: var(--fw-body-light); }
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header over-hero" id="siteHeader" data-screen-label="Home">
+    <a class="brand" href="index.html" aria-label="Manoella Melim — Arquitetura de Interiores · Início">
+      <img class="logo-light" src="assets/logos/lockup-horizontal-light.png" alt="Manoella Melim — Arquitetura de Interiores">
+      <img class="logo-dark" src="assets/logos/lockup-horizontal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+    </a>
+    <nav aria-label="Navegação principal">
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+      <ul id="navMenu">
+        <li><a class="link-underline" href="#projetos">Projetos</a></li>
+        <li><a class="link-underline" href="diario.html">Diário</a></li>
+        <li><a class="link-underline" href="#estudio">Estúdio</a></li>
+        <li><a class="nav-cta" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-screen-label="Hero">
+    <img class="hero-bg" src="assets/projetos/hero.jpg" alt="Sala de estar contemporânea com parede de mármore, poltronas verdes e estar integrado, projeto Manoella Melim">
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1 class="signature">Interiores que nascem<br>da luz e do silêncio</h1>
+        <p class="caption hero-kicker">Projetos residenciais e corporativos · Florianópolis</p>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span class="line"></span><span class="caption">Role</span></div>
+  </section>
+
+  <!-- ============ INTRO / MANIFESTO ============ -->
+  <section class="section intro" data-screen-label="Manifesto">
+    <div class="container intro-grid">
+      <div class="intro-text">
+        <span class="eyebrow">O estúdio</span>
+        <p class="lead">Cada ambiente nasce do equilíbrio entre proporção, matéria e tempo — para durar muito além das estações.</p>
+        <p class="sub">O estúdio projeta residências e espaços de trabalho com a mesma serenidade: poucas linhas, luz natural e materiais honestos. A casa conduz; o desenho acompanha.</p>
+      </div>
+      <figure class="intro-media">
+        <div class="img-wrap">
+          <img src="assets/projetos/manifesto.jpg" alt="Cozinha com marcenaria amadeirada, bancada de pedra e iluminação baixa, projeto Clareira">
+        </div>
+        <figcaption class="caption">Clareira · Pedra Branca · 2024</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section" id="projetos" data-screen-label="Projetos selecionados">
+    <div class="container">
+      <div class="projects-head">
+        <h2 class="h2">Projetos selecionados</h2>
+        <a class="link-underline" href="projetos.html">Ver todos os projetos</a>
+      </div>
+
+      <div class="proj-list">
+
+        <!-- 01 Repouso -->
+        <article class="proj-row">
+          <div class="proj-media">
+            <a href="repouso.html" aria-label="Ver projeto Repouso">
+              <img src="assets/projetos/repouso.jpg" alt="Sala íntima com poltronas claras e bar sob a escada, projeto Repouso">
+            </a>
+          </div>
+          <div class="proj-body">
+            <span class="proj-index">01 / 05</span>
+            <h3 class="h3">Repouso</h3>
+            <p class="proj-meta caption">Residencial · João Paulo · 2021</p>
+            <p>Uma casa de pedra e nogueira, onde a lareira ancora o estar e a luz morna desenha o fim do dia.</p>
+            <a class="link-underline" href="repouso.html">Ver projeto</a>
+          </div>
+        </article>
+
+        <!-- 02 Maresia -->
+        <article class="proj-row reverse">
+          <div class="proj-media">
+            <a href="maresia.html" aria-label="Ver projeto Maresia">
+              <img src="assets/projetos/maresia.jpg" alt="Sala de apartamento à beira-mar com poltronas azuis e fibras naturais, projeto Maresia">
+            </a>
+          </div>
+          <div class="proj-body">
+            <span class="proj-index">02 / 05</span>
+            <h3 class="h3">Maresia</h3>
+            <p class="proj-meta caption">Residencial · Praia Brava · 2021</p>
+            <p>O azul do mar entra pela varanda e encontra a fibra natural — um apartamento de praia leve e respirado.</p>
+            <a class="link-underline" href="maresia.html">Ver projeto</a>
+          </div>
+        </article>
+
+        <!-- 03 Quietude -->
+        <article class="proj-row">
+          <div class="proj-media">
+            <a href="quietude.html" aria-label="Ver projeto Quietude">
+              <img src="assets/projetos/quietude.jpg" alt="Duas poltronas verdes diante de parede ripada clara, projeto Quietude">
+            </a>
+          </div>
+          <div class="proj-body">
+            <span class="proj-index">03 / 05</span>
+            <h3 class="h3">Quietude</h3>
+            <p class="proj-meta caption">Residencial · Parque São Jorge · 2023</p>
+            <p>Ripado claro, verde discreto e madeira quente: um canto de pausa onde quase nada acontece — e é exatamente o ponto.</p>
+            <a class="link-underline" href="quietude.html">Ver projeto</a>
+          </div>
+        </article>
+
+        <!-- 04 Clareira -->
+        <article class="proj-row reverse">
+          <div class="proj-media">
+            <a href="clareira.html" aria-label="Ver projeto Clareira">
+              <img src="assets/projetos/clareira.jpg" alt="Cozinha com bancada de granito, marcenaria amadeirada e eucalipto, projeto Clareira">
+            </a>
+          </div>
+          <div class="proj-body">
+            <span class="proj-index">04 / 05</span>
+            <h3 class="h3">Clareira</h3>
+            <p class="proj-meta caption">Residencial · Pedra Branca · 2024</p>
+            <p>Pedra, madeira clara e a luz baixa sob os armários — a cozinha como centro tranquilo da casa.</p>
+            <a class="link-underline" href="clareira.html">Ver projeto</a>
+          </div>
+        </article>
+
+        <!-- 05 Mirante -->
+        <article class="proj-row">
+          <div class="proj-media">
+            <a href="mirante.html" aria-label="Ver projeto Mirante">
+              <img src="assets/projetos/mirante.jpg" alt="Sala de reunião com mesa oval de madeira, cadeiras ergonômicas claras e TV de parede, projeto Mirante">
+            </a>
+          </div>
+          <div class="proj-body">
+            <span class="proj-index">05 / 05</span>
+            <h3 class="h3">Mirante</h3>
+            <p class="proj-meta caption">Corporativo · Florianópolis · 2024</p>
+            <p>Um escritório aberto à vista da cidade: estrutura leve, verde suspenso e a calma de quem trabalha com vista para o horizonte.</p>
+            <a class="link-underline" href="mirante.html">Ver projeto</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHILOSOPHY ============ -->
+  <section class="section philosophy" id="estudio" data-screen-label="Filosofia">
+    <div class="container">
+      <p class="eyebrow ph-eyebrow">O estúdio</p>
+      <blockquote>Projetar é retirar até restar o&nbsp;<em>essencial</em>.</blockquote>
+      <div class="ph-foot">
+        <a class="link-underline" href="estudio.html">Conhecer o estúdio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section cta" id="contato" data-screen-label="Contato">
+    <div class="container">
+      <span class="eyebrow">Contato</span>
+      <h2 class="h1">Vamos conversar sobre o seu projeto</h2>
+      <p>Atendimento em Florianópolis e região. Conte um pouco sobre o espaço e o momento — respondemos com calma.</p>
+      <a class="btn" href="contato.html">Iniciar conversa <span class="arrow"></span></a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" data-screen-label="Rodapé">
+    <div class="footer-grid">
+      <div class="seal">
+        <img src="assets/logos/seal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+      </div>
+      <div class="footcol">
+        <span class="lbl">Contato</span>
+        <a href="mailto:contato@manoellamelim.com">contato@manoellamelim.com</a>
+        <a href="#">Instagram · @manoellamelim</a>
+        <span>Florianópolis · Santa Catarina · Brasil</span>
+      </div>
+      <nav class="footnav" aria-label="Rodapé">
+        <a href="#projetos">Projetos</a>
+        <a href="diario.html">Diário</a>
+        <a href="#estudio">Estúdio</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Manoella Melim — Arquitetura de Interiores</span>
+      <span>Florianópolis, SC</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('siteHeader');
+      var hero = document.querySelector('.hero');
+      function onScroll() {
+        var threshold = hero ? hero.offsetHeight - 80 : 200;
+        if (window.scrollY > threshold) {
+          header.classList.add('solid');
+          header.classList.remove('over-hero');
+        } else {
+          header.classList.add('over-hero');
+          header.classList.remove('solid');
+        }
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+    })();
+  </script>
+</body>
+</html>

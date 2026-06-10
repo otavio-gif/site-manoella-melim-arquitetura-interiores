@@ -1,0 +1,269 @@
+<!-- @dsCard group="Site" viewport="1440x1200" name="Estúdio" subtitle="Sobre o estúdio: abertura com retrato/ambiente, filosofia e processo em 4 princípios, reconhecimento e chamada para contato" -->
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estúdio · Manoella Melim — Arquitetura de Interiores</title>
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/colors.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/typography.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/spacing.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+  /* ============================================================
+     ESTÚDIO — Manoella Melim
+     Sobre o estúdio. Abertura (texto + ambiente/retrato),
+     filosofia e processo em 4 princípios, reconhecimento e
+     chamada final para contato. Tokens + site.css. Hairlines,
+     muito ar, ângulos retos, zero sombra/gradiente.
+     ============================================================ */
+
+  body.estudio { padding-top: 86px; overflow-x: hidden; }
+
+  /* ---------------- ABERTURA ---------------- */
+  .open {
+    max-width: var(--container-max); margin: 0 auto;
+    padding: clamp(48px, 8vw, 120px) clamp(20px, 4vw, 64px) clamp(56px, 9vw, 120px);
+    display: grid; grid-template-columns: 1fr; gap: clamp(40px, 6vw, 80px);
+  }
+  @media (min-width: 900px) {
+    .open { grid-template-columns: 7fr 5fr; gap: clamp(56px, 8vw, 128px); align-items: start; }
+  }
+  .open__eyebrow { display: block; margin-bottom: var(--space-xl); }
+  .open__highlight {
+    margin: 0 0 var(--space-xl); max-width: 18ch;
+    font-family: var(--font-display); font-weight: var(--fw-display-light);
+    font-size: clamp(2rem, 1rem + 3vw, 3.4rem); line-height: 1.16; letter-spacing: .015em;
+    color: var(--text-primary); text-wrap: pretty;
+  }
+  .open__body { max-width: var(--container-text); }
+  .open__body p { margin: 0 0 var(--space-lg); font-size: var(--fs-body);
+    line-height: var(--lh-body); color: var(--text-primary); }
+  .open__body p:last-child { margin-bottom: 0; }
+  .open__sign {
+    margin-top: var(--space-xl); font-family: var(--font-body); font-weight: var(--fw-body-medium);
+    font-size: var(--fs-caption); letter-spacing: var(--ls-label-sm); text-transform: uppercase;
+    color: var(--text-caption);
+  }
+
+  .open__media { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .open__frame { line-height: 0; background: var(--surface-alt); overflow: hidden; }
+  .open__frame img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; display: block; }
+  .open__cap {
+    font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption);
+    letter-spacing: var(--ls-body); color: var(--text-caption);
+  }
+
+  /* ---------------- PRINCÍPIOS (filosofia e processo) ---------------- */
+  .princ { padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 64px) clamp(56px, 9vw, 120px); }
+  .princ__inner { max-width: var(--container-max); margin: 0 auto; }
+  .princ__head {
+    border-top: 1px solid var(--border-hairline); padding-top: var(--space-lg);
+    margin-bottom: clamp(40px, 6vw, 88px);
+  }
+  .princ__head h2 { margin: 0; }
+  .princ__head p { margin: var(--space-md) 0 0; max-width: var(--container-text);
+    color: var(--text-secondary); font-size: var(--fs-body); }
+
+  .principle {
+    display: grid; grid-template-columns: 1fr; gap: var(--space-md);
+    border-top: 1px solid var(--border-hairline);
+    padding: clamp(32px, 5vw, 56px) 0;
+  }
+  .principle:last-child { border-bottom: 1px solid var(--border-hairline); }
+  @media (min-width: 820px) {
+    .principle { grid-template-columns: auto 4fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: baseline; }
+  }
+  .principle__n {
+    font-family: var(--font-body); font-weight: var(--fw-body-medium);
+    font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase;
+    color: var(--text-caption);
+  }
+  .principle__t {
+    margin: 0; font-family: var(--font-display); font-weight: var(--fw-display);
+    font-size: var(--fs-h3); line-height: var(--lh-tight); letter-spacing: var(--ls-h3);
+    text-transform: uppercase; color: var(--text-primary);
+  }
+  .principle__p {
+    margin: 0; max-width: 52ch; font-size: var(--fs-body); line-height: var(--lh-body);
+    color: var(--text-secondary); text-wrap: pretty;
+  }
+
+  /* ---------------- RECONHECIMENTO ---------------- */
+  .recog { padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 64px); }
+  .recog__inner {
+    max-width: var(--container-max); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: var(--space-xl);
+  }
+  @media (min-width: 820px) { .recog__inner { grid-template-columns: 4fr 8fr; gap: clamp(40px, 7vw, 120px); } }
+  .recog h2 { margin: 0; }
+  .recog__list { display: flex; flex-direction: column; }
+  .recog__row {
+    display: grid; grid-template-columns: 1fr; gap: 4px;
+    padding: var(--space-md) 0; border-top: 1px solid var(--border-hairline);
+  }
+  .recog__row:last-child { border-bottom: 1px solid var(--border-hairline); }
+  @media (min-width: 560px) { .recog__row { grid-template-columns: 220px 1fr; gap: var(--space-lg); align-items: baseline; } }
+  .recog__k {
+    font-family: var(--font-body); font-weight: var(--fw-body-medium);
+    font-size: var(--fs-caption); letter-spacing: var(--ls-label); text-transform: uppercase;
+    color: var(--text-caption);
+  }
+  .recog__v {
+    font-family: var(--font-body); font-style: italic; font-size: var(--fs-small);
+    letter-spacing: var(--ls-body); color: var(--text-secondary);
+  }
+
+  /* ---------------- CHAMADA PARA CONTATO ---------------- */
+  .cta { background: var(--surface-inverse); color: var(--text-on-dark);
+    padding: clamp(72px, 13vw, 180px) clamp(20px, 4vw, 64px); margin-top: clamp(40px, 6vw, 80px); }
+  .cta__inner { max-width: var(--container-max); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: clamp(32px, 5vw, 64px); align-items: end; }
+  @media (min-width: 820px) { .cta__inner { grid-template-columns: 1fr auto; } }
+  .cta .eyebrow { color: var(--mm-soft-violet); opacity: .68; display: block; margin-bottom: var(--space-lg); }
+  .cta__line {
+    margin: 0; max-width: 20ch; font-family: var(--font-display); font-weight: var(--fw-display-light);
+    font-size: clamp(2rem, 1rem + 3.4vw, 3.4rem); line-height: 1.16; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--text-on-dark);
+  }
+  .cta .btn { border-color: var(--mm-soft-violet); color: var(--text-on-dark); }
+  .cta .btn:hover { background: var(--mm-soft-violet); border-color: var(--mm-soft-violet); color: var(--text-primary); }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body class="estudio">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header solid" id="siteHeader" data-screen-label="Estúdio">
+    <a class="brand" href="index.html" aria-label="Manoella Melim — Arquitetura de Interiores · Início">
+      <img class="logo-light" src="assets/logos/lockup-horizontal-light.png" alt="Manoella Melim — Arquitetura de Interiores">
+      <img class="logo-dark" src="assets/logos/lockup-horizontal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+    </a>
+    <nav aria-label="Navegação principal">
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+      <ul id="navMenu">
+        <li><a class="link-underline" href="projetos.html">Projetos</a></li>
+        <li><a class="link-underline" href="diario.html">Diário</a></li>
+        <li><a class="link-underline active" href="estudio.html">Estúdio</a></li>
+        <li><a class="link-underline" href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ ABERTURA ============ -->
+  <section class="open" data-screen-label="Abertura — Estúdio">
+    <div class="open__text reveal">
+      <span class="eyebrow open__eyebrow">Estúdio</span>
+      <h1 class="open__highlight">O espaço molda o modo como se vive.</h1>
+      <div class="open__body">
+        <p>Fundado por Manoella Melim, o estúdio dedica-se à arquitetura de interiores residencial e corporativa em Florianópolis e no litoral catarinense. O trabalho parte da escuta — do lugar, da luz e de quem habita — para chegar a ambientes serenos, de materiais naturais e proporção precisa.</p>
+        <p>Cada projeto é conduzido com proximidade e sem pressa, do primeiro traço ao último detalhe de obra. Menos, porém melhor: o que permanece é o essencial.</p>
+      </div>
+      <p class="open__sign">Manoella Melim · Arquiteta de interiores</p>
+    </div>
+
+    <figure class="open__media reveal">
+      <div class="open__frame">
+        <img src="assets/projetos/casa-sb/_MG_2340.jpg" alt="Ambiente claro com pé-direito em travertino e luz natural — atmosfera do estúdio">
+      </div>
+      <figcaption class="open__cap">Imagem de ambiente — substituir por retrato de Manoella.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ FILOSOFIA E PROCESSO ============ -->
+  <section class="princ" data-screen-label="Filosofia e processo">
+    <div class="princ__inner">
+      <div class="princ__head reveal">
+        <h2 class="h2">Filosofia &amp; processo</h2>
+        <p>Quatro princípios guiam cada projeto — da primeira visita ao acompanhamento de obra.</p>
+      </div>
+
+      <div class="principle reveal">
+        <span class="principle__n">01</span>
+        <h3 class="principle__t">Luz</h3>
+        <p class="principle__p">A luz natural orienta cada decisão: a posição dos ambientes, a escolha das superfícies e o ritmo do dia dentro de casa. Antes de qualquer material, a luz.</p>
+      </div>
+
+      <div class="principle reveal">
+        <span class="principle__n">02</span>
+        <h3 class="principle__t">Matéria</h3>
+        <p class="principle__p">Materiais honestos, de toque natural — madeira, pedra, fibra, linho. Pouca coisa, bem escolhida, para durar e envelhecer com graça.</p>
+      </div>
+
+      <div class="principle reveal">
+        <span class="principle__n">03</span>
+        <h3 class="principle__t">Proporção</h3>
+        <p class="principle__p">Antes do mobiliário, a medida. Cada ambiente nasce de uma proporção justa entre cheios, vazios e a circulação do corpo no espaço.</p>
+      </div>
+
+      <div class="principle reveal">
+        <span class="principle__n">04</span>
+        <h3 class="principle__t">Processo</h3>
+        <p class="principle__p">Um percurso próximo, da escuta inicial à última peça. Conceito, detalhamento e acompanhamento de obra conduzidos a quatro mãos com quem vai habitar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAMADA PARA CONTATO ============ -->
+  <section class="cta" data-screen-label="Chamada para contato">
+    <div class="cta__inner reveal">
+      <div>
+        <span class="eyebrow">Contato</span>
+        <p class="cta__line">Um novo projeto começa por uma conversa.</p>
+      </div>
+      <a class="btn" href="contato.html">Contato <span class="arrow"></span></a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contato" data-screen-label="Rodapé">
+    <div class="footer-grid">
+      <div class="seal">
+        <img src="assets/logos/seal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+      </div>
+      <div class="footcol">
+        <span class="lbl">Contato</span>
+        <a href="mailto:contato@manoellamelim.com">contato@manoellamelim.com</a>
+        <a href="#">Instagram · @manoellamelim</a>
+        <span>Florianópolis · Santa Catarina · Brasil</span>
+      </div>
+      <nav class="footnav" aria-label="Rodapé">
+        <a href="projetos.html">Projetos</a>
+        <a href="diario.html">Diário</a>
+        <a href="estudio.html">Estúdio</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Manoella Melim — Arquitetura de Interiores</span>
+      <span>Florianópolis, SC</span>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    (function () {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
+</body>
+</html>

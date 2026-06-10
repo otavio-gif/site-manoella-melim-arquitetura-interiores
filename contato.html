@@ -1,0 +1,301 @@
+<!-- @dsCard group="Site" viewport="1440x1200" name="Contato" subtitle="Página de contato: convite em Cormorant à esquerda, dados (e-mail, WhatsApp, Instagram, Cascavel-PR) à direita, imagem de ambiente discreta e formulário enxuto" -->
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato · Manoella Melim — Arquitetura de Interiores</title>
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/colors.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/typography.css">
+<link rel="stylesheet" href="_ds/manoella-melim-design-system-48b378af-c63d-4f2b-8512-5c70854d6dc8/tokens/spacing.css">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<style>
+  /* ============================================================
+     CONTATO — Manoella Melim
+     Convite (Cormorant) à esquerda, dados à direita; imagem de
+     ambiente discreta como pausa serena; formulário enxuto.
+     Tokens + site.css. Hairlines, muito ar, ângulos retos,
+     zero sombra/gradiente.
+     ============================================================ */
+
+  body.contato { padding-top: 86px; overflow-x: hidden; }
+
+  /* ---------------- CONVITE + DADOS ---------------- */
+  .convite {
+    max-width: var(--container-max); margin: 0 auto;
+    padding: clamp(56px, 9vw, 132px) clamp(20px, 4vw, 64px) clamp(48px, 7vw, 104px);
+    display: grid; grid-template-columns: 1fr; gap: clamp(48px, 7vw, 96px);
+  }
+  @media (min-width: 900px) {
+    .convite { grid-template-columns: 7fr 5fr; gap: clamp(64px, 9vw, 152px); align-items: start; }
+  }
+
+  .convite__eyebrow { display: block; margin-bottom: var(--space-xl); }
+  .convite__lead {
+    margin: 0 0 var(--space-xl); max-width: 16ch;
+    font-family: var(--font-display); font-weight: var(--fw-display-light);
+    font-size: clamp(2.1rem, 1rem + 3.4vw, 3.6rem); line-height: 1.14; letter-spacing: .015em;
+    color: var(--text-primary); text-wrap: pretty;
+  }
+  .convite__body { max-width: var(--container-text); }
+  .convite__body p { margin: 0; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-secondary); }
+
+  /* dados — lista de legendas com hairlines */
+  .dados { display: flex; flex-direction: column; }
+  .dado {
+    display: grid; grid-template-columns: 1fr; gap: 6px;
+    padding: var(--space-lg) 0; border-top: 1px solid var(--border-hairline);
+  }
+  .dado:last-child { border-bottom: 1px solid var(--border-hairline); }
+  .dado__k {
+    font-family: var(--font-body); font-weight: var(--fw-body-medium);
+    font-size: var(--fs-caption); letter-spacing: var(--ls-label); text-transform: uppercase;
+    color: var(--text-caption);
+  }
+  .dado__v {
+    font-family: var(--font-body); font-weight: var(--fw-body); font-size: var(--fs-lead);
+    letter-spacing: var(--ls-body); color: var(--text-primary); text-decoration: none;
+    width: fit-content;
+  }
+  a.dado__v { position: relative; padding-bottom: 3px; }
+  a.dado__v::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur) var(--ease);
+  }
+  a.dado__v:hover { color: var(--accent-text); }
+  a.dado__v:hover::after { transform: scaleX(1); }
+  .dado__sub {
+    font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption);
+    letter-spacing: var(--ls-body); color: var(--text-caption);
+  }
+
+  /* ---------------- IMAGEM DE AMBIENTE (pausa serena) ---------------- */
+  .ambiente { padding: clamp(8px, 2vw, 24px) clamp(20px, 4vw, 64px) clamp(48px, 8vw, 104px); }
+  .ambiente__inner { max-width: var(--container-max); margin: 0 auto; }
+  .ambiente__frame { line-height: 0; background: var(--surface-alt); overflow: hidden; }
+  .ambiente__frame img {
+    width: 100%; height: clamp(280px, 46vh, 560px); object-fit: cover; object-position: center 42%;
+    display: block; transition: transform 1.2s var(--ease-out);
+  }
+  .ambiente__cap {
+    margin-top: var(--space-sm);
+    font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption);
+    letter-spacing: var(--ls-body); color: var(--text-caption);
+  }
+
+  /* ---------------- FORMULÁRIO ENXUTO ---------------- */
+  .form-sec {
+    padding: clamp(8px, 2vw, 24px) clamp(20px, 4vw, 64px) clamp(72px, 11vw, 152px);
+  }
+  .form-sec__inner {
+    max-width: var(--container-max); margin: 0 auto;
+    display: grid; grid-template-columns: 1fr; gap: clamp(40px, 6vw, 96px);
+  }
+  @media (min-width: 900px) {
+    .form-sec__inner { grid-template-columns: 4fr 7fr; gap: clamp(56px, 9vw, 144px); align-items: start; }
+  }
+  .form-sec__head { border-top: 1px solid var(--border-hairline); padding-top: var(--space-lg); }
+  .form-sec__head h2 { margin: 0; }
+  .form-sec__head p {
+    margin: var(--space-md) 0 0; max-width: 32ch;
+    font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-secondary);
+  }
+
+  .form { border-top: 1px solid var(--border-hairline); padding-top: var(--space-lg);
+    display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
+  @media (max-width: 899px) { .form { border-top: 0; padding-top: 0; } }
+
+  .field { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .field label {
+    font-family: var(--font-body); font-weight: var(--fw-body-medium);
+    font-size: var(--fs-caption); letter-spacing: var(--ls-label); text-transform: uppercase;
+    color: var(--text-caption);
+  }
+  .field input,
+  .field textarea {
+    font-family: var(--font-body); font-weight: var(--fw-body); font-size: var(--fs-lead);
+    line-height: var(--lh-body); color: var(--text-primary);
+    background: transparent; border: 0; border-bottom: 1px solid var(--border-strong);
+    border-radius: 0; padding: 10px 0; width: 100%; appearance: none;
+    transition: border-color var(--dur) var(--ease);
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--mm-mud-puddle); }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none; border-bottom-width: 1.5px; border-bottom-color: var(--accent-text);
+  }
+
+  .form__actions { display: flex; align-items: center; gap: clamp(20px, 4vw, 40px);
+    flex-wrap: wrap; padding-top: var(--space-xs); }
+  .form button.btn { background: transparent; cursor: pointer; }
+  .form__note {
+    font-family: var(--font-body); font-style: italic; font-size: var(--fs-caption);
+    letter-spacing: var(--ls-body); color: var(--text-caption);
+  }
+  .form__sent {
+    margin: 0; font-family: var(--font-body); font-size: var(--fs-small);
+    letter-spacing: var(--ls-body); color: var(--accent-text); opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .form__sent.show { opacity: 1; }
+
+  /* reveal */
+  .js .reveal { opacity: 0; transform: translateY(18px);
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .ambiente__frame img { transition: none !important; }
+  }
+</style>
+</head>
+<body class="contato">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header solid" id="siteHeader" data-screen-label="Contato">
+    <a class="brand" href="index.html" aria-label="Manoella Melim — Arquitetura de Interiores · Início">
+      <img class="logo-light" src="assets/logos/lockup-horizontal-light.png" alt="Manoella Melim — Arquitetura de Interiores">
+      <img class="logo-dark" src="assets/logos/lockup-horizontal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+    </a>
+    <nav aria-label="Navegação principal">
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span></button>
+      <ul id="navMenu">
+        <li><a class="link-underline" href="projetos.html">Projetos</a></li>
+        <li><a class="link-underline" href="diario.html">Diário</a></li>
+        <li><a class="link-underline" href="estudio.html">Estúdio</a></li>
+        <li><a class="link-underline active" href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============ CONVITE + DADOS ============ -->
+  <section class="convite" data-screen-label="Convite e dados">
+    <div class="convite__text reveal">
+      <span class="eyebrow convite__eyebrow">Contato</span>
+      <h1 class="convite__lead">Um novo projeto começa por uma conversa.</h1>
+      <div class="convite__body">
+        <p>Conte sobre o espaço, o momento e o que se deseja para ele. O estúdio responde com proximidade e sem pressa — do primeiro encontro ao último detalhe de obra.</p>
+      </div>
+    </div>
+
+    <div class="dados reveal" aria-label="Dados de contato">
+      <div class="dado">
+        <span class="dado__k">E-mail</span>
+        <a class="dado__v" href="mailto:contato@manoellamelim.com">contato@manoellamelim.com</a>
+      </div>
+      <div class="dado">
+        <span class="dado__k">WhatsApp</span>
+        <a class="dado__v" href="https://wa.me/5545999990000" target="_blank" rel="noopener">+55 45 99999-0000</a>
+        <span class="dado__sub">Atendimento com hora marcada</span>
+      </div>
+      <div class="dado">
+        <span class="dado__k">Instagram</span>
+        <a class="dado__v" href="https://instagram.com/manoellamelim" target="_blank" rel="noopener">@manoellamelim</a>
+      </div>
+      <div class="dado">
+        <span class="dado__k">Localização</span>
+        <span class="dado__v">Florianópolis · Santa Catarina</span>
+        <span class="dado__sub">Atende Florianópolis e litoral catarinense</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMAGEM DE AMBIENTE ============ -->
+  <section class="ambiente" data-screen-label="Ambiente">
+    <div class="ambiente__inner reveal">
+      <figure class="ambiente__frame">
+        <img src="assets/projetos/quietude.jpg" alt="Ambiente sereno em tons quentes, com poltronas e luz natural difusa">
+      </figure>
+      <figcaption class="ambiente__cap">Detalhe de ambiente — projeto do estúdio.</figcaption>
+    </div>
+  </section>
+
+  <!-- ============ FORMULÁRIO ============ -->
+  <section class="form-sec" data-screen-label="Formulário">
+    <div class="form-sec__inner">
+      <div class="form-sec__head reveal">
+        <h2 class="h2">Escreva uma mensagem</h2>
+        <p>Preencha os campos abaixo. Retornamos em até dois dias úteis.</p>
+      </div>
+
+      <form class="form reveal" id="contatoForm" novalidate>
+        <div class="field">
+          <label for="f-nome">Nome</label>
+          <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" name="mensagem" rows="4" placeholder="Conte sobre o espaço e o que deseja para ele" required></textarea>
+        </div>
+        <div class="form__actions">
+          <button class="btn" type="submit">Enviar <span class="arrow"></span></button>
+          <p class="form__sent" id="formSent" role="status">Mensagem registrada. Em breve entraremos em contato.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" data-screen-label="Rodapé">
+    <div class="footer-grid">
+      <div class="seal">
+        <img src="assets/logos/seal-dark.png" alt="Manoella Melim — Arquitetura de Interiores">
+      </div>
+      <div class="footcol">
+        <span class="lbl">Contato</span>
+        <a href="mailto:contato@manoellamelim.com">contato@manoellamelim.com</a>
+        <a href="https://wa.me/5545999990000" target="_blank" rel="noopener">WhatsApp · +55 45 99999-0000</a>
+        <a href="https://instagram.com/manoellamelim" target="_blank" rel="noopener">Instagram · @manoellamelim</a>
+        <span>Florianópolis · Santa Catarina · Brasil</span>
+      </div>
+      <nav class="footnav" aria-label="Rodapé">
+        <a href="projetos.html">Projetos</a>
+        <a href="diario.html">Diário</a>
+        <a href="estudio.html">Estúdio</a>
+        <a href="contato.html">Contato</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Manoella Melim — Arquitetura de Interiores</span>
+      <span>Florianópolis, SC</span>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+    (function () {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+
+      var form = document.getElementById('contatoForm');
+      var sent = document.getElementById('formSent');
+      if (form) {
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          sent.classList.add('show');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
